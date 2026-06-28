@@ -194,6 +194,9 @@ To present this as an authentic portfolio project, it's important to acknowledge
 2. **Mocked Database in Production:** While the 15 analytical queries were written in and tested against PostgreSQL, the production Streamlit app reads from pre-exported CSV fallbacks. This was done intentionally to allow the app to be hosted on Render's free tier without paying for a managed cloud database.
 3. **Offline ML Pipeline:** The XGBoost model is trained via a static Python script (`models/train.py`). In a true production environment, this would be managed by an orchestrator (like Airflow or Prefect), pulling live data from a Feature Store, with automated retraining triggers.
 4. **No Drift Monitoring:** Because the dataset is static, there is no implementation of data drift or concept drift monitoring (e.g., using Evidently AI) which is critical for live predictive models.
+5. **No Microservices (API):** The ML inference logic (`models/predict.py`) is tightly coupled directly into the Streamlit frontend. A scalable enterprise architecture would deploy the model as a standalone microservice via FastAPI or Flask.
+6. **No Security / Auth:** The dashboard is completely public. A real HR system handling sensitive employee data requires a robust authentication/authorization layer (e.g., OAuth2, JWT) and Row-Level Security in the database.
+7. **No Automated Testing:** The repository lacks unit tests (`pytest`), integration tests, and Docker containerization. It relies entirely on manual verification and Render's native Python builder.
 
 ---
 
