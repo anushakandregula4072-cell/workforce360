@@ -1,0 +1,31 @@
+# ─── Python ───────────────────────────────────────────────────────────────────
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# ─── Secrets ──────────────────────────────────────────────────────────────────
+.env
+
+# ─── Data (never push raw source data) ───────────────────────────────────────
+data/raw/
+
+# ─── Model artifacts (binary pkl files — too large for git) ──────────────────
+models/artifacts/*.pkl
+
+# ─── Notebook artifacts ───────────────────────────────────────────────────────
+notebooks/.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ─── OS artifacts ────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ─── IDE ─────────────────────────────────────────────────────────────────────
+.vscode/settings.json
+.idea/
