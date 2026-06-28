@@ -186,9 +186,20 @@ workforce360/
 
 ---
 
+## 🛑 Reality Check & Project Limitations
+
+To present this as an authentic portfolio project, it's important to acknowledge what this system *doesn't* do, as real-world ML systems are far messier than academic datasets:
+
+1. **Synthetic Data:** This project uses the IBM HR Analytics dataset. The data is entirely synthetic and perfectly clean. In a real HR environment, dealing with missing values, unstructured exit interview text, and biased manager ratings would take up 80% of the engineering time.
+2. **Mocked Database in Production:** While the 15 analytical queries were written in and tested against PostgreSQL, the production Streamlit app reads from pre-exported CSV fallbacks. This was done intentionally to allow the app to be hosted on Render's free tier without paying for a managed cloud database.
+3. **Offline ML Pipeline:** The XGBoost model is trained via a static Python script (`models/train.py`). In a true production environment, this would be managed by an orchestrator (like Airflow or Prefect), pulling live data from a Feature Store, with automated retraining triggers.
+4. **No Drift Monitoring:** Because the dataset is static, there is no implementation of data drift or concept drift monitoring (e.g., using Evidently AI) which is critical for live predictive models.
+
+---
+
 ## 🌐 Live Demo
 
-> 🚀 **[https://workforce360.onrender.com](https://workforce360.onrender.com)** *(deploy after pushing to GitHub)*
+> 🚀 **[https://workforce360-sabn.onrender.com](https://workforce360-sabn.onrender.com)**
 
 ---
 
